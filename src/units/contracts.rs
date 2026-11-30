@@ -49,6 +49,13 @@ impl ContractCount {
             None => None,
         }
     }
+
+    pub const fn apply_delta(self, delta: ContractDelta) -> Option<Self> {
+        match self.0.checked_add_signed(d.0) {
+            Some(v) => Some(Self(v)),
+            None => None,
+        }
+    }
 }
 
 pub struct ContractDelta(i64);
