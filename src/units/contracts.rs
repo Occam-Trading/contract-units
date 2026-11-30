@@ -50,3 +50,9 @@ impl ContractCount {
         }
     }
 }
+
+pub struct ContractDelta(i64);
+impl ContractDelta {
+    pub const fn from_hundredths(n: i64) -> Self {Self(n)}
+    pub const fn hundredths(self) -> i64 {self.0}
+}
