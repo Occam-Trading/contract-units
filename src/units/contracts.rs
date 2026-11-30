@@ -52,7 +52,7 @@ impl ContractCount {
 
     /// Apply a contracts delta object to the contract, if the result is < 0, will return none.
     pub const fn apply_delta(self, delta: ContractDelta) -> Option<Self> {
-        match self.0.checked_add_signed(d.0) {
+        match self.0.checked_add_signed(delta.0) {
             Some(v) => Some(Self(v)),
             None => None,
         }
