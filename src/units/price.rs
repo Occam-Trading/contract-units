@@ -1,5 +1,5 @@
-const UNITS_PER_CENT: u64 = 100u64;
-const UNITS_PER_DOLLAR: u64 = 10_000u64;
+const UNITS_PER_CENT: u64 = 10_000;
+const UNITS_PER_DOLLAR: u64 = 1_000_000;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 #[repr(transparent)]
@@ -28,7 +28,7 @@ impl Price {
         Self(n)
     }
 
-    pub const fn centicents(self) -> u64 {
+    pub const fn millidollars(self) -> u64 {
         self.0
     }
 
