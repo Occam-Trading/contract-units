@@ -82,5 +82,3 @@ Venue types and `from_wire` / `to_wire` are always available. The `kalshi` and `
 | --- | --- |
 | `kalshi` | serde for the unit types |
 | `polymarket` | serde for the unit types |
-
-Novig is not in this release. Adding it is an `Exchange` implementation with its own three wire widths.
