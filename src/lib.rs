@@ -80,5 +80,4 @@ pub use units::price::Price;
 pub use wire::WireError;
 
 #[cfg(test)]
-mod kalshi_tests;
-mod polymarket_tests;
+mod tests;
