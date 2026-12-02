@@ -2,7 +2,7 @@
 
 Fixed-point prices, contract quantities, and dollar amounts for prediction-market venues. Values are integer newtypes. Decimal strings are parsed at the boundary and never pass through `f64`.
 
-The crate is used at Occam Trading for market-data ingest and order entry.
+This crate is used at Occam Trading for market-data ingest and order entry.
 
 ## Storage
 
