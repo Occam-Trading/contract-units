@@ -176,7 +176,6 @@ impl<E: Exchange> serde::Serialize for Dollars<E> {
 #[cfg(any(feature = "kalshi", feature = "polymarket"))]
 impl<'de, E: Exchange> serde::Deserialize<'de> for Dollars<E> {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let s = <&str as serde::Deserialize>::deserialize(deserializer)?;
-        Self::from_wire(s).map_err(serde::de::Error::custom)
+        wire::deserialize_str(deserializer, Self::from_wire)
     }
 }

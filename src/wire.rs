@@ -57,6 +57,35 @@ impl fmt::Display for WireError {
 
 impl std::error::Error for WireError {}
 
+/// Deserialize a JSON string through `parse`.
+///
+/// Accepts borrowed, transient, and owned strings, so `from_str`,
+/// `from_reader`, `from_value`, and escaped strings all reach `parse`.
+#[cfg(any(feature = "kalshi", feature = "polymarket"))]
+pub(crate) fn deserialize_str<'de, D, T>(
+    deserializer: D,
+    parse: fn(&str) -> Result<T, WireError>,
+) -> Result<T, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    struct DecimalStr<T>(fn(&str) -> Result<T, WireError>);
+
+    impl<T> serde::de::Visitor<'_> for DecimalStr<T> {
+        type Value = T;
+
+        fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+            f.write_str("a decimal string")
+        }
+
+        fn visit_str<E: serde::de::Error>(self, s: &str) -> Result<T, E> {
+            (self.0)(s).map_err(E::custom)
+        }
+    }
+
+    deserializer.deserialize_str(DecimalStr(parse))
+}
+
 /// Parse a decimal string into an integer at `internal` fractional digits.
 pub(crate) fn parse(
     input: &str,
