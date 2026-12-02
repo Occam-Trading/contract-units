@@ -9,15 +9,36 @@ pub(crate) enum Fraction {
     UpTo(u32),
 }
 
+/// A decimal string could not be converted to or from a stored unit.
+///
+/// Fail the message or the order. None of these variants mean "round and
+/// continue": a rounded price or fee will not reconcile with the venue.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WireError {
+    /// Not a plain decimal. This includes an empty string, a trailing or
+    /// leading dot, an exponent (`1e-2`), a leading `+`, whitespace, commas,
+    /// and any non-digit.
     Invalid,
+    /// More fractional digits than the venue allows.
+    ///
+    /// `max` is that limit. Trailing zeros count, so `"1.500"` has three
+    /// places even though it equals `1.5`.
     TooManyDecimals {
+        /// Venue limit that the string exceeded.
         max: u32,
     },
+    /// A leading minus on a non-negative unit.
+    ///
+    /// [`crate::Contracts`] and [`crate::Price`] reject a sign.
+    /// [`crate::Dollars`] and [`crate::ContractDelta`] accept one.
     Negative,
+    /// The magnitude does not fit in the stored integer (`u64` or `i64`).
     Overflow,
-    /// Stored precision does not divide the venue's wire scale.
+    /// Writing the value would drop digits the venue's scale cannot carry.
+    ///
+    /// Construct outbound prices with [`crate::Price::from_wire`],
+    /// [`crate::Price::from_cents`], or [`crate::Price::from_dollars`].
+    /// [`crate::Price::from_num`] skips this check.
     Inexact,
 }
 
