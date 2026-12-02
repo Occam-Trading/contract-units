@@ -73,11 +73,12 @@ mod exchange;
 mod units;
 mod wire;
 
-pub use exchange::{Exchange, Kalshi};
+pub use exchange::{Exchange, Kalshi, Polymarket};
 pub use units::contracts::{ContractDelta, Contracts};
 pub use units::dollars::Dollars;
 pub use units::price::Price;
 pub use wire::WireError;
 
 #[cfg(test)]
-mod tests;
+mod kalshi_tests;
+mod polymarket_tests;

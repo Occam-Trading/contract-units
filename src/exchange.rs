@@ -52,3 +52,21 @@ impl Exchange for Kalshi {
     const PRICE_DECIMALS: u32 = 4;
     const DOLLAR_MAX_DECIMALS: u32 = 6;
 }
+
+/// Polymarket's decimal strings.
+///
+/// * Contract quantities and deltas: 2 decimal places.
+/// * Prices: 4 decimal places. The wire quantum is `$0.0001`, which is 100
+///   microdollars.
+/// * Dollars: at most 6 decimal places. Fee math needs the last places; a
+///   cash amount usually needs fewer. Both are [`crate::Dollars`].
+///
+/// Deltas parse with the contract width and are not written back out.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub struct Polymarket;
+
+impl Exchange for Polymarket {
+    const CONTRACT_DECIMALS: u32 = 2;
+    const PRICE_DECIMALS: u32 = 4;
+    const DOLLAR_MAX_DECIMALS: u32 = 6;
+}
