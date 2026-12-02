@@ -1,11 +1,11 @@
 [package]
 name = "contract-units"
-version = "0.0.1"
+version = "1.0.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Fixed-point price and quantity types for prediction-market and event-contract venues"
 license = "MIT"
-repository = "https://github.com/<you>/contract-units"
+repository = "https://github.com/occam-trading/contract-units"
 keywords = ["kalshi", "prediction-markets", "fixed-point", "trading"]
 categories = ["finance", "data-structures"]
 
