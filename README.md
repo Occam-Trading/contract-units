@@ -51,8 +51,11 @@ struct PolymarketFill {
 }
 
 fn main() -> Result<(), serde_json::Error> {
-    let kalshi: KalshiFill = serde_json::from_str(r#"{ "count": "12.50" }"#)?;
-    let poly: PolymarketFill = serde_json::from_str(r#"{ "size": "8.00" }"#)?;
+    let kalshi_example = r#"{ "count": "100.53" }"#; // Example fill message over the wire.
+    let poly_example = r#"{ "size": "96.33" }"#; // Example fill message over the wire.
+    
+    let kalshi: KalshiFill = serde_json::from_str(kalshi_example)?;
+    let poly: PolymarketFill = serde_json::from_str(poly_example)?;
 
     let k = kalshi.count.hundredths(); // 1250
     let p = poly.size.hundredths(); // 800
