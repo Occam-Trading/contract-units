@@ -14,6 +14,7 @@ pub(crate) enum Fraction {
 /// Fail the message or the order. None of these variants mean "round and
 /// continue": a rounded price or fee will not reconcile with the venue.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum WireError {
     /// Not a plain decimal. This includes an empty string, a trailing or
     /// leading dot, an exponent (`1e-2`), a leading `+`, whitespace, commas,
