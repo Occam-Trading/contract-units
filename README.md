@@ -34,25 +34,37 @@ Parsing and arithmetic fail closed. Nothing is rounded to make a value fit.
 
 ## Example
 
-`checked_add` and `checked_sub` take `Self`. `Contracts<Kalshi> - Contracts<Polymarket>` does not compile, which keeps a Kalshi order quantity from being passed where a Polymarket one is required. The stored numbers are still both hundredths, so cross-venue exposure is that integer difference. A fill is a `ContractDelta`, and `apply_delta` accepts a delta from the other venue. The position that comes back keeps its own venue.
+Compare a Kalshi fill against a Polymarket fill:
 
 ```rust
-use contract_units::{ContractDelta, Contracts, Kalshi, Polymarket};
+use contract_units::{Contracts, Kalshi, Polymarket};
+use serde::Deserialize;
 
-fn net() -> Result<(i64, Option<Contracts<Kalshi>>), contract_units::WireError> {
-    let kalshi = Contracts::<Kalshi>::from_wire("10.00")?;
-    let polymarket = Contracts::<Polymarket>::from_wire("2.50")?;
+#[derive(Deserialize)]
+struct KalshiFill {
+    count: Contracts<Kalshi>,
+}
 
-    // 1000 hundredths minus 250. The venue tag is not part of the number.
-    let net_hundredths = i64::from(kalshi.hundredths()) - i64::from(polymarket.hundredths());
+#[derive(Deserialize)]
+struct PolymarketFill {
+    size: Contracts<Polymarket>,
+}
 
-    // Polymarket sell applied to the Kalshi position. The result stays Kalshi.
-    let sold_on_polymarket = ContractDelta::<Polymarket>::from_wire("-2.50")?;
-    let still_kalshi = kalshi.apply_delta(sold_on_polymarket);
+fn main() -> Result<(), serde_json::Error> {
+    let kalshi: KalshiFill = serde_json::from_str(r#"{ "count": "12.50" }"#)?;
+    let poly: PolymarketFill = serde_json::from_str(r#"{ "size": "8.00" }"#)?;
 
-    Ok((net_hundredths, still_kalshi))
+    let k = kalshi.count.hundredths(); // 1250
+    let p = poly.size.hundredths(); // 800
+
+    println!("Kalshi filled more: {}", k > p); // true
+    println!("Difference: {} hundredths", k.abs_diff(p)); // 450, i.e. 4.50 contracts
+
+    Ok(())
 }
 ```
+
+Requires the `kalshi` and `polymarket` features, plus `serde` and `serde_json` in your own crate.
 
 ## Install
 
